@@ -1,0 +1,28 @@
+classDiagram
+    class Game {
+        <<abstratct>>
+        number score
+        number errors
+        number startedAt
+        number finishedAt
+
+        start() void
+        finish() void
+        reset () void
+        registerScore() void
+        registerError() void
+        getResult() number
+        getDuration() number
+        onStart() void
+        onReset() void
+        onFinish() void
+    }
+
+    class GameType {
+        <<abstratct>>
+    }
+
+    class Game1{}
+
+    GameType <|-- Game1 
+    Game <|-- GameType
