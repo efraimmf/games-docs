@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant APP as App Mobile
+    participant API
+    participant DB as Database
+    participant STORAGE as Object Storage
+
+    rect rgba(128, 128, 128, 0.1)
+        Note over APP, STORAGE: Download do jogo
+        APP->>API: Solicita download do jogo
+        API->>DB: Busca o jogo
+        DB-->>API: Retorna key e checksum do jogo
+        API->>API: Gera URL assinada
+        API-->>APP: Retorna URL e checksum do jogo
+        APP->>STORAGE: Download do jogo
+        STORAGE-->>APP: Retorna o ZIP do jogo
+        APP->>APP: Calcula hash do ZIP
+        APP->>APP: Compara hash do ZIP com checksum
+        APP->>APP: Descompacta o ZIP
+    end
+    

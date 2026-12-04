@@ -1,0 +1,15 @@
+flowchart
+    WEB[Web]
+    APP[App Mobile]
+    API
+    DB[(Database)]
+    GAMES[Jogos]
+    STORAGE[(Object Storage)]
+
+    WEB --> API
+    APP --> API
+    API --> DB
+    API --> STORAGE
+    APP -->|Download| STORAGE
+    GAMES -->|Deploy| STORAGE
+    GAMES -->|Metadados| API

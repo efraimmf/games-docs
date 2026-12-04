@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant GAMES as Repo Jogos
+    participant PIPELINE as CI/CD Pipeline
+    participant STORAGE as Object Storage
+    participant API
+    participant DB as Database
+
+    rect rgba(128, 128, 128, 0.1)
+        Note over GAMES, DB: Deploy do jogo
+        GAMES->>PIPELINE: Implementa novo jogo
+        PIPELINE->>PIPELINE: Empacota o jogo
+        PIPELINE->>PIPELINE: Calcula hash do ZIP
+        PIPELINE->>STORAGE: Deploy do jogo 
+        STORAGE-->>PIPELINE: Retorna sucesso
+        PIPELINE->>API: Envia metadados do jogo
+        API->>DB: Persiste metadados do jogo
+        DB-->>API: Retorna sucesso
+        API-->>PIPELINE: Confirma cadastro
+    end

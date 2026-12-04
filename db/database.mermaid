@@ -1,0 +1,67 @@
+erDiagram
+    direction LR
+
+    USER {
+        uuid id PK
+        string name
+        enum type
+    }
+    
+    USER ||--o{ CLASSROOM : gerencia
+
+    CLASSROOM {
+        uuid id PK
+        uuid user_id FK
+        string name
+    }
+
+    CLASSROOM ||--o{ STUDENT : possui
+
+    STUDENT {
+        uuid id PK
+        uuid classroom_id FK
+        string name
+    }
+
+    USER ||--o{ PLAN : elabora
+    STUDENT ||--o{ PLAN : possui
+    PLAN {
+        uuid id PK
+        uuid user_id FK
+        uuid student_id FK
+        string name
+        string description
+    }
+    
+    PLAN ||--o{ TRAIL : contem
+
+    TRAIL {
+        uuid id PK
+        uuid plan_id FK
+        string name
+    }
+    
+    GAME {
+        uuid id PK
+        string name
+        enum type
+    }
+    
+    TRAIL ||--|{ TRAIL_GAME : possui
+    GAME ||--o{ TRAIL_GAME : compoe
+
+    TRAIL_GAME {
+        uuid id PK
+        uuid trail_id  FK
+        uuid game_id FK
+    }
+
+    TRAIL_GAME ||--o{ GAME_SESSION : possui
+
+    GAME_SESSION {
+        uuid id PK
+        uuid trail_game_id FK
+        uuid trail_session_id FK
+        uuid student_id FK
+    }
+    
